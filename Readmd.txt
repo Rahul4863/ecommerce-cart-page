@@ -1,0 +1,145 @@
+Mini E-Commerce Cart + Stripe Payment Gateway
+
+This project is a simple e-commerce shopping cart application built using:
+Frontend: React + Redux Toolkit
+Backend: Node.js + Express
+Database: MySQL
+Payment System: Stripe Checkout and Webhooks
+
+Users can add products to the cart, update quantity, and checkout securely through Stripe.
+
+------------------------------------------------------------
+Features
+------------------------------------------------------------
+- Add to cart and remove items
+- Increase or decrease item quantity
+- Calculate total price automatically
+- Stripe Checkout integration for payments
+- Order and items saved in MySQL using a webhook
+- Uses .env for secure configurations
+- Responsive UI
+
+------------------------------------------------------------
+Tech Stack
+------------------------------------------------------------
+Frontend: React, Redux Toolkit
+Backend: Node.js, Express
+Database: MySQL
+Payment Gateway: Stripe
+Others: dotenv, cors
+
+------------------------------------------------------------
+Folder Structure
+------------------------------------------------------------
+/ecommerce
+ ├── client  (React frontend)
+ ├── server  (Node backend)
+ ├── .env
+ └── README.txt
+
+------------------------------------------------------------
+Installation and Setup
+------------------------------------------------------------
+
+1. Clone the project:
+
+git clone https://github.com/your-username/ecommerce.git
+cd ecommerce
+
+2. Install dependencies:
+
+Frontend:
+
+npm install
+
+Backend:
+cd server
+npm install
+
+------------------------------------------------------------
+Environment File (.env)
+------------------------------------------------------------
+Create a .env file in the server folder and add:
+
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=your_webhook_secret
+DB_HOST=localhost
+DB_USER=root
+DB_PASS=yourpassword
+DB_NAME=ecommerce_db
+PORT=4242
+SUCCESS_URL=http://localhost:5173/success
+CANCEL_URL=http://localhost:5173/cancel
+
+------------------------------------------------------------
+Database Tables
+------------------------------------------------------------
+
+Run the following SQL:
+
+CREATE TABLE payments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  customer_name VARCHAR(255),
+  customer_email VARCHAR(255),
+  amount_cents INT,
+  currency VARCHAR(10),
+  payment_id VARCHAR(255),
+  payment_status VARCHAR(100),
+  created_at DATETIME
+);
+
+CREATE TABLE payment_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  payment_id INT,
+  product_name VARCHAR(255),
+  quantity INT,
+  amount INT,
+  FOREIGN KEY (payment_id) REFERENCES payments(id)
+);
+
+------------------------------------------------------------
+Stripe Webhook Setup
+------------------------------------------------------------
+
+Install Stripe CLI and run:
+
+stripe login
+stripe listen --forward-to localhost:4242/webhook
+
+Copy the webhook secret into .env
+
+------------------------------------------------------------
+Run the Application
+------------------------------------------------------------
+
+Start Backend:
+cd server
+npm start
+
+Start Frontend:
+cd client
+npm run dev
+
+------------------------------------------------------------
+Stripe Test Card
+------------------------------------------------------------
+
+Use the following test card while checkout:
+
+Card Number: 4242 4242 4242 4242
+Expiry Date: Any future month/year
+CVV: Any 3 digits
+
+------------------------------------------------------------
+Future Improvements
+------------------------------------------------------------
+- User authentication
+- Admin dashboard
+- Order history page
+
+------------------------------------------------------------
+Developer
+------------------------------------------------------------
+Created by Rahul Soni
+
+Project is open-source and free to use.
